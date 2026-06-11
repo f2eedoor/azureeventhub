@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:azure-eventhubs="http://www.mulesoft.org/schema/mule/azure-eventhubs"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/azure-eventhubs http://www.mulesoft.org/schema/mule/azure-eventhubs/current/mule-azure-eventhubs.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="azurekafkaFlow" doc:id="e4664bb8-acf9-4c67-92da-c6f7095d6fac" >
+		<azure-eventhubs:eventhub-listener doc:name="Eventhub listener" doc:id="335a2efc-5828-4b90-9d74-fd82d33c5983" config-ref="Azure_Event_Hubs_Mule_App_Raw_Stream" consumerGroup="${az.eventhub.raw-stream.consumer.group}" checkpointFrequency="1"/>
+		<logger level="INFO" doc:name="Logger" doc:id="55f8b388-a143-4a92-af31-2e7a510e8633" message="#[payload]"/>
+		<azure-eventhubs:publish doc:name="Send a single event" doc:id="d735822e-c8a3-4df2-8d47-bc54636bb495" config-ref="Azure_Event_Hubs_Mule_App_Split_One" partitionId="0" correlationId="#[attributes.correlationId]">
+			<azure-eventhubs:event ><![CDATA[#[{
+	body: write(payload, "application/json")
+}]]]></azure-eventhubs:event>
+		</azure-eventhubs:publish>
+	</flow>
+</mule>

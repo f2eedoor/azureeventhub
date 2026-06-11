@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:azure-eventhubs="http://www.mulesoft.org/schema/mule/azure-eventhubs" xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/azure-eventhubs http://www.mulesoft.org/schema/mule/azure-eventhubs/current/mule-azure-eventhubs.xsd">
+	<azure-eventhubs:azure-eventhubs-config name="Azure_Event_Hubs_Mule_App_Raw_Stream" doc:name="Azure Event Hubs Connector Azure Event Hubs" doc:id="d92efc11-b46f-4297-8dbe-31c022d86457" >
+		<azure-eventhubs:sas-authentication-connection namespace="${az.eventhubs.namespace}" sharedAccessKeyName="${az.eventhubs.sas.policy}" sharedAccessKey="${secure::az.eventhub.sas.key}" eventHubName="raw-stream" />
+	</azure-eventhubs:azure-eventhubs-config>
+	<azure-eventhubs:azure-eventhubs-config name="Azure_Event_Hubs_Mule_App_Split_One" doc:name="Azure Event Hubs Connector Azure Event Hubs" doc:id="20038402-789d-4f1d-b74f-a7b657055f21" >
+		<azure-eventhubs:sas-authentication-connection namespace="${az.eventhubs.namespace}" sharedAccessKeyName="${az.eventhubs.sas.policy}" sharedAccessKey="${secure::az.eventhub.sas.key}" eventHubName="split-one"/>
+	</azure-eventhubs:azure-eventhubs-config>
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="2e19d889-8bef-4686-a57c-717a7768b800" file="${env}.secure.properties" key="${secure.key}" >
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
+	<configuration-properties doc:name="Configuration properties" doc:id="4424ff6b-6e8e-4ee9-bd8f-bce85488b3fc" file="${env}.properties" />
+</mule>
